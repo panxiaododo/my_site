@@ -1,0 +1,461 @@
+
+/* ==================== 全局变量与基础设置 ==================== */
+:root {
+    /* 明亮模式配色：蓝、绿、橙渐变基调 */
+    --primary-color: #4facfe;
+    --secondary-color: #00f2fe;
+    --accent-color: #ff9a9e;
+    --bg-color: #f0f9ff;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* 深色模式配色 */
+[data-theme="dark"] {
+    --primary-color: #2c3e50;
+    --secondary-color: #4ca1af;
+    --accent-color: #ff6b6b;
+    --bg-color: #1a1a2e;
+    --text-color: #e0e0e0;
+    --card-bg: #16213e;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: var(--transition);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ==================== 顶部欢迎区 (Hero Section) ==================== */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* 动态渐变背景 */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 打字机效果容器 */
+.typewriter h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: white; }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.btn-scroll {
+    padding: 12px 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.btn-scroll:hover {
+    background: white;
+    color: #e73c7e;
+    transform: scale(1.05);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: white;
+    z-index: 100;
+    transition: transform 0.3s;
+}
+.theme-toggle:hover { transform: rotate(20deg); }
+
+/* ==================== 通用板块样式 ==================== */
+section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ==================== 关于我 (About Me) ==================== */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* CSS绘制圆形头像 */
+.avatar-placeholder {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    border: 5px solid var(--card-bg);
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+    font-size: 1.1rem;
+}
+
+.tags {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tag-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tag-btn:hover {
+    transform: translateY(-3px);
+    background: var(--accent-color);
+    color: white;
+}
+
+.music-control {
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.05);
+}
+
+/* ==================== 我的热爱 (Hobbies Cards) ==================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-top: 5px solid transparent;
+}
+
+.card:hover {
+    transform: scale(1.03) translateY(-5px);
+    border-top-color: var(--accent-color);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* 悬停提示层 */
+.card-hover-tip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    transform: translateY(100%);
+    transition: var(--transition);
+    text-align: center;
+    font-weight: bold;
+}
+
+.card:hover .card-hover-tip {
+    transform: translateY(0);
+}
+
+/* 技能条样式 */
+.skill-bar-container {
+    margin-top: 15px;
+    display: none; /* 默认隐藏 */
+}
+
+.skill-label { font-size: 0.9rem; margin-bottom: 5px; display: block; }
+.skill-bar-bg {
+    height: 10px;
+    background: #eee;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    width: 0;
+    transition: width 1s ease-out;
+}
+
+/* ==================== 我的梦想 (Dream) ==================== */
+.dream-quote {
+    background: var(--card-bg);
+    padding: 40px;
+    border-left: 5px solid var(--accent-color);
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-color);
+}
+
+.like-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.like-btn {
+    padding: 12px 30px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(255, 154, 158, 0.4);
+}
+
+.like-btn:hover { transform: scale(1.1); }
+
+.like-btn.liked {
+    background: #ccc;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==================== 趣味互动 (Interactive) ==================== */
+.interactive-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.interaction-box {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.lucky-color-box {
+    width: 100px;
+    height: 100px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.5s;
+    border: 4px solid white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ==================== 留言板 (Guestbook) ==================== */
+.guestbook-form {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    display: flex;
+    gap: 10px;
+}
+
+.guestbook-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.guestbook-input:focus { border-color: var(--primary-color); }
+
+.guestbook-btn {
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.guestbook-btn:hover { background: var(--secondary-color); }
+
+.comments-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.comment-item {
+    background: var(--card-bg);
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    animation: slideIn 0.5s ease;
+    border-left: 3px solid var(--primary-color);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== 页脚 (Footer) ==================== */
+footer {
+    background: var(--card-bg);
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-info {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+    z-index: 99;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.back-to-top:hover { transform: translateY(-5px); }
+
+/* 烟花粒子样式 */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .typewriter h1 { font-size: 2rem; }
+    .about-container { flex-direction: column; text-align: center; }
+    .tags { justify-content: center; }
+    .guestbook-form { flex-direction: column; }
+}

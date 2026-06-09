@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你好，我是探索者</title>
+    <!-- 引入外部CSS文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. 顶部欢迎区 (Hero Section) -->
+    <section id="hero">
+        <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式">🌞</button>
+        <div class="typewriter">
+            <!-- XXX处请自行修改名字 -->
+            <h1 id="typingText"></h1>
+        </div>
+        <p class="subtitle">一个停不下来的探索者</p>
+        <button class="btn-scroll" onclick="scrollToSection('about')">了解更多</button>
+    </section>
+
+    <!-- 2. 关于我 -->
+    <section id="about">
+        <h2>关于我</h2>
+        <div class="about-container">
+            <div class="avatar-placeholder">👤</div>
+            <div class="about-text">
+                <p>嗨！你好呀！我是一名初中生。如果你问我是什么样的人，我会说——我是一个停不下来的探索者。我性格开朗得像夏天的阳光，走到哪儿都能和身边的人聊成一片。我相信，世界上最好的朋友，往往就是从一句'你好'开始的。所以，如果你正在读这段文字，那我们就算认识啦！</p>
+                <div class="tags">
+                    <button class="tag-btn" onclick="showTagInfo('运动达人')">运动达人</button>
+                    <button class="tag-btn" onclick="showTagInfo('旅行爱好者')">旅行爱好者</button>
+                    <button class="tag-btn" onclick="showTagInfo('科技迷')">科技迷</button>
+                </div>
+                <div class="music-control" id="musicBtn">
+                    <span>🎵</span> <span id="musicStatus">点击播放背景音乐</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 我的热爱 -->
+    <section id="hobbies">
+        <h2>我的热爱</h2>
+        <div class="cards-grid">
+            <!-- 跑步卡片 -->
+            <div class="card">
+                <div class="card-icon">🏃</div>
+                <h3>奔跑，是我的生活方式</h3>
+                <p>每天清晨，当第一缕阳光洒进窗户，我就已经换上跑鞋，迎着微风出发。跑步对我来说不只是一项运动，更是一种和自己对话的方式。听着脚步有节奏地敲击地面，感受呼吸逐渐变得深沉有力，所有的烦恼仿佛都被甩在了身后。我的目标是有一天能跑完一次半程马拉松！</p>
+                <div class="card-hover-tip">加油！💪</div>
+            </div>
+
+            <!-- 羽毛球卡片 -->
+            <div class="card" onclick="alert('要不要来一场？🏸')">
+                <div class="card-icon">🏸</div>
+                <h3>羽毛球，让我爱上"飞翔"</h3>
+                <p>如果说跑步是独处的快乐，那羽毛球就是和朋友一起'飞翔'的激情。我最喜欢双打——前后左右地奔跑、跳跃、扣杀，每一次默契的配合都让我兴奋不已。虽然技术还在进步中，但那种全力以赴、挥汗如雨的感觉，真的太棒了！</p>
+                <div class="card-hover-tip">点击我！</div>
+            </div>
+
+            <!-- 旅行卡片 -->
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>旅行，收集世界的拼图</h3>
+                <p>我的旅行足迹虽然还不算多，但每一次出发都让我收获满满。我喜欢在陌生的城市迷路，然后意外发现一家超好吃的小店；喜欢站在山顶看云海翻涌，感受大自然的壮阔；更喜欢用相机记录下每一个感动的瞬间。我的旅行心愿清单上，下一站是去看大海的日出！</p>
+                <button class="tag-btn" style="margin-top:10px;" onclick="alert('正在绘制中...✈️')">我的旅行地图</button>
+            </div>
+
+            <!-- 科技卡片 -->
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>科技，通往未来的魔法</h3>
+                <p>我对科技的热爱，始于第一次用代码让屏幕上出现'Hello World'的那一刻。现在，我正在学习网页制作，希望能亲手搭建属于自己的小天地。我好奇人工智能会怎样改变生活，也梦想着有一天能创造出真正帮助人们的好产品。科技不是冰冷的代码，它是让梦想成真的魔法！</p>
+                <button class="tag-btn" style="margin-top:10px;" onclick="toggleSkillBar(this)">查看我的技能树</button>
+                <div class="skill-bar-container">
+                    <span class="skill-label">HTML</span>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="80%"></div></div>
+                    <span class="skill-label">CSS</span>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="70%"></div></div>
+                    <span class="skill-label">JavaScript</span>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="50%"></div></div>
+                </div>
+            </div>
+
+            <!-- 小动物卡片 -->
+            <div class="card">
+                <div class="card-icon">🐾</div>
+                <h3>小动物，治愈系天使</h3>
+                <p>无论是路边偶遇的流浪猫，还是朋友家撒娇的狗狗，小动物们总能瞬间融化我的心。我觉得它们的眼神里藏着最纯粹的爱，和它们相处的时候，整个世界都变得温柔起来。未来我想养一只金毛犬，给它取名叫'阳光'！</p>
+                <div class="card-hover-tip">🐕 汪！🐱 喵！</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 我的梦想 -->
+    <section id="dream">
+        <h2>我的梦想</h2>
+        <div class="dream-quote">
+            "用脚步探索世界，用科技连接未来，用热情温暖身边的每一个人。"
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+            我希望长大后能成为一名科技领域的探索者，也许是开发让人更健康的运动APP，也许是设计帮助小动物的保护方案，又或者是用技术让旅行变得更加便捷有趣。无论走哪条路，我都想保持这份好奇心和热情，做一个永远奔跑在追梦路上的人。
+        </p>
+        <div class="like-section">
+            <button class="like-btn" id="likeBtn" onclick="handleLike()">为我的梦想点赞 ❤️</button>
+            <p style="margin-top: 10px; color: #666;">你是第 <span id="likeCount" style="font-weight: bold; color: var(--accent-color);">0</span> 位鼓励我的人</p>
+        </div>
+    </section>
+
+    <!-- 5. 趣味互动区 -->
+    <section id="fun">
+        <h2>趣味互动</h2>
+        <div class="interactive-area">
+            <div class="interaction-box">
+                <h3>测测我们的默契度</h3>
+                <p style="margin: 15px 0;">你最喜欢什么？</p>
+                <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 15px;">
+                    <button class="tag-btn" onclick="checkCompatibility('运动')">运动</button>
+                    <button class="tag-btn" onclick="checkCompatibility('旅行')">旅行</button>
+                    <button class="tag-btn" onclick="checkCompatibility('科技')">科技</button>
+                </div>
+                <p id="compatibilityResult" style="font-weight: bold; color: var(--accent-color); min-height: 1.5em;"></p>
+            </div>
+
+            <div class="interaction-box">
+                <h3>今日幸运色</h3>
+                <div class="lucky-color-box" id="luckyColorBox"></div>
+                <button class="tag-btn" onclick="generateLuckyColor()">抽取幸运色</button>
+                <p id="luckyMessage" style="margin-top: 10px; font-size: 0.9rem; color: #666;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 留言板 -->
+    <section id="guestbook">
+        <h2>想对我说什么？</h2>
+        <div class="guestbook-form">
+            <input type="text" class="guestbook-input" id="commentInput" placeholder="嗨！留下你想说的话吧~">
+            <button class="guestbook-btn" onclick="addComment()">提交</button>
+        </div>
+        <div class="comments-list" id="commentsList">
+            <div class="comment-item">🌟 小明：你的网页太酷了！加油！</div>
+            <div class="comment-item">🌈 小红：我也喜欢跑步，下次一起呀！</div>
+            <div class="comment-item">🚀 小刚：科技改变世界，期待你的作品！</div>
+        </div>
+    </section>
+
+    <!-- 7. 页脚 -->
+    <footer>
+        <p>感谢你的访问！希望我们能成为朋友 🌟</p>
+        <div class="footer-info">
+            <p id="clock">加载中...</p>
+            <p>你是第 <span id="visitorCount">0</span> 位访客</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</div>
+
+    <!-- 引入外部JS文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
